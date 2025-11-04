@@ -1,0 +1,194 @@
+:root{
+    --card-bg: #ffffff;
+    --card-border: #e0e0e0;
+    --accent: #2b6cb0;
+    --muted: #666;
+    --gap: 15px; /* Kartlar ve sütunlar arası boşluk */
+    --box-size: 65px; 
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{margin:0;background:#f7f8fb;color:#222;padding:18px;}
+
+
+/* Ana Yatay Kapsayıcı */
+.container.horizontal-layout{
+    display:flex; /* Yatay düzen */
+    gap:var(--gap);
+    max-width: 1400px; /* Daha geniş bir layout için */
+    margin: 0 auto;
+    align-items: flex-start; /* Sütunları üstten hizala */
+}
+
+/* Sütunlar */
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    flex: 1; /* Her sütun eşit genişlikte olsun */
+}
+
+/* Card Temel Stili */
+.card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:8px;
+    padding:16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    width: 100%; /* Sütun içindeki kart tam genişlik */
+}
+
+
+/* Başlıklar ve Etiketler */
+h3{margin:0 0 12px 0;font-size:17px;}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px;}
+input, select{
+    width:100%;padding:10px;border-radius:6px;border:1px solid var(--card-border);
+    font-size: 14px;
+}
+
+/* Logo Card */
+.logo-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;}
+.logo{max-width:180px;height:auto;} /* Logoyu biraz küçülttüm */
+.contacts{width:100%;text-align:center;}
+.contact-link{display:block;color:var(--accent);text-decoration:none;margin:4px 0;}
+.phones{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+
+
+/* Product Card (ve Admin Card içindeki input-group) */
+.input-group, .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Material Card */
+.delivery-type {
+    margin-bottom: 15px; border-bottom: 1px solid var(--card-border); padding-bottom: 15px;
+}
+.material-row{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+.toggle-row{display:flex;gap:8px;align-items:center;margin-top:6px;}
+.toggle{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--card-border);cursor:pointer;}
+.toggle input{display:none;}
+.toggle input:checked + span{font-weight:600;color:var(--accent);}
+
+
+/* Renkler (5x2 düzen) */
+.colors-section{margin-top:14px;}
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;}
+.color-box{
+    width:100%;height:var(--box-size);border:2px dashed #cfcfcf;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
+    background:transparent;transition:transform .12s ease, box-shadow .12s;
+}
+.color-box:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(20,30,50,0.06);}
+.color-box .color-name{font-size:11px;font-weight:600;padding:4px 6px;border-radius:4px;}
+
+
+/* Technical Card */
+.tech-img{max-width:100%;height:auto;display:block; border: 1px solid var(--card-border); border-radius: 4px; padding: 5px; margin-bottom: 10px;}
+.dimensions{margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;}
+.dimensions p{margin: 4px 0; font-size: 14px;}
+.version-buttons{display:flex;gap:8px;margin-top:12px; justify-content: center;}
+.v-btn{padding:8px 10px;border-radius:6px;border:1px solid var(--card-border);background:white;cursor:pointer;}
+.v-btn:hover{background:#f0f6ff}
+.v-btn.active-v{background: var(--accent); color: white; border-color: var(--accent);}
+
+
+/* Admin Card */
+.admin-grid .field.grid-span-2 {
+    grid-column: span 2;
+}
+/* İmza Alanı (Geniş ve boş) */
+#signatureClient[disabled], #signatureAdmin[disabled] {
+    height: 40px; 
+    background: #ffffff;
+    border-bottom: 2px dashed #999; 
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    text-align: center;
+    font-size: 10px;
+    color: #ccc;
+    cursor: default;
+    pointer-events: none;
+    padding: 0;
+}
+
+/* Action Card */
+.action-card h3 {margin-top: 0;}
+.action-buttons{
+    display:flex;
+    gap: 15px;
+}
+.action-btn{
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.pdf-btn{background: #E53935; color: white;}
+.pdf-btn:hover{background: #C62828;}
+.print-btn{background: var(--accent); color: white;}
+.print-btn:hover{background: #388E3C;}
+
+
+/* Color Menu (Popup) */
+.color-menu{
+    position:fixed;background:white;border:1px solid var(--card-border);border-radius:8px;
+    padding:8px;box-shadow:0 8px 24px rgba(20,30,50,0.08);z-index:9999;max-width:220px;
+}
+.color-menu.hidden{display:none;}
+.color-option{padding:8px;border-radius:6px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size: 14px;}
+.color-option:hover{background:#f3f6ff;}
+.color-swatch{width:28px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,0.06);}
+
+
+/* Teknik Çizim Okları ve Şekil (Statik Konum/Boyut) */
+#miniShape {
+    position: relative;
+    width: 150px;
+    height: 70px;
+    border: 2px solid #222;
+    margin: 40px auto; /* Teknik resim altında ortalanır */
+    background-color: rgba(240,240,240,0.5);
+}
+.arrow { position: absolute; background: black; }
+.horizontal-arrow { height: 1px; width: 80%; left: 15px; bottom: -20px;} 
+.vertical-arrow { width: 1px; height: 80%; top: 10px; right: -20px;} 
+.arrow-label { position: absolute; font-size: 12px; color: #000; }
+.h-label { left: 50%; transform: translateX(-50%); bottom: -40px; font-weight: 600; }
+.v-label { top: 50%; transform: translateY(-50%) rotate(90deg); right: -65px; font-weight: 600; }
+
+/* Responsive ayarlamalar - Ekran küçüldüğünde dikey düzene geri dön */
+@media (max-width: 1024px) {
+    .container.horizontal-layout {
+        flex-direction: column;
+        max-width: 700px; /* Dikeyde daha uygun genişlik */
+    }
+    .column {
+        flex: auto; /* Esnekliği kaldır */
+        width: 100%;
+    }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Etiket Tasarım Arayüzü | Kapsamlı Yatay</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container horizontal-layout">
+
+        <div class="column left-column">
+            <div class="card logo-card">
+                <img src="yn1.png" alt="Firma Logo" class="logo" />
+                <div class="contacts">
+                    <a href="https://www.example.com" class="contact-link" target="_blank">www.example.com</a>
+                    <a href="mailto:info@example.com" class="contact-link">info@example.com</a>
+                    <div class="phones">
+                        <label>Telefonlar:</label>
+                        <input type="tel" class="phone" placeholder="+90 332 342 38 73" id="phone1">
+                        <input type="tel" class="phone" placeholder="+90 332 342 38 74" id="phone2">
+                        <input type="tel" class="phone" placeholder="+90 332 342 38 75" id="phone3">
+                    </div>
+                </div>
+            </div>
+            <div class="card product-card">
+                <h3>Ürün ve Ölçü Bilgileri</h3>
+                <label>Product Name</label>
+                <input type="text" id="productName" placeholder="Bagdan Ardana-Kement" />
+
+                <div class="input-group">
+                    <div class="field"><label>Photocell (mm)</label><input type="number" id="photocellLeft" value="72" min="0" /></div>
+                    <div class="field"><label>Width (mm)</label><input type="number" id="reelWidthLeft" value="100" min="0" /></div>
+                    <div class="field"><label>Height (mm)</label><input type="number" id="reelHeightLeft" value="300" min="0" /></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column center-column">
+            <div class="card material-card">
+                <h3>Materyal ve Baskı Detayları</h3>
+                
+                <div class="delivery-type">
+                    <label>Delivery Type</label>
+                    <div class="toggle-row">
+                        <label class="toggle"><input type="radio" name="deliveryType" value="Reel" checked><span>Reel (Rulo)</span></label>
+                        <label class="toggle"><input type="radio" name="deliveryType" value="Package"><span>Package (Paket)</span></label>
+                    </div>
+                </div>
+                
+                <div class="material-row">
+                    <div class="material-select">
+                        <label>Material</label>
+                        <select id="materialSelect" title="Seçili materyalin kısa açıklaması gösterilir.">
+                            <option value="BOPP">BOPP</option>
+                            <option value="BOPP met">BOPP met</option>
+                            <option value="BOPET">BOPET</option>
+                            <option value="ALU folga">ALU folga</option>
+                            <option value="LDPE">LDPE</option>
+                        </select>
+                    </div>
+
+                    <div class="print-side">
+                        <label>Print Side</label>
+                        <div class="toggle-row">
+                            <label class="toggle"><input type="radio" name="printSide" value="Reverse" checked><span>Reverse</span></label>
+                            <label class="toggle"><input type="radio" name="printSide" value="Over"><span>Over</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="colors-section">
+                    <label>Renk Kutuları (tıklayın, seçim yapın)</label>
+                    <div class="color-grid" id="colorGrid">
+                        <div class="color-box" data-index="0"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="1"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="2"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="3"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="4"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="5"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="6"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="7"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="8"><span class="color-name"></span></div>
+                        <div class="color-box" data-index="9"><span class="color-name"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column center-column">
+            <div class="card technical-card">
+                <h3>Technical Drawing</h3>
+                <img src="v1.png" id="techImage" alt="drawing" class="tech-img" />
+                
+                <div id="miniShape"></div> <div class="dimensions">
+                    <p id="photocellText">Photocell: 72 mm</p>
+                    <p id="reelWidthText">Reel Width: 100 mm</p>
+                    <p id="heightText">Height: 300 mm</p>
+                </div>
+
+                <div class="version-buttons">
+                    <button class="v-btn" data-src="v1.png">V1</button>
+                    <button class="v-btn" data-src="v2.png">V2</button>
+                    <button class="v-btn" data-src="v3.png">V3</button>
+                    <button class="v-btn" data-src="v4.png">V4</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="column right-column">
+            
+
+            <div class="card admin-card">
+                <h3>Approval & Admin Details</h3>
+                <div class="admin-grid">
+                    <div class="field"><label>Operator Name</label><input type="text" id="operatorName" placeholder="Yedidogan nur company" /></div>
+                    <div class="field"><label>Date</label><input type="date" id="approvalDate" value="2025-11-01" /></div>
+                    <div class="field"><label>Time</label><input type="time" id="approvalTime" value="09:00" /></div>
+                    <div class="field"><label>Phone Number</label><input type="tel" id="adminPhone" placeholder="+90 555 123 45 67" /></div>
+                    <div class="field grid-span-2"><label>Software/Notes (Corel, Ctrl+Q etc.)</label><input type="text" id="softwareNotes" placeholder="Corel X7, Ctrl+Q" /></div>
+                    <div class="field grid-span-2"><label>Signature (Client)</label><input type="text" id="signatureClient" placeholder="Signature Line" disabled /></div>
+                    <div class="field grid-span-2"><label>Signature (Admin)</label><input type="text" id="signatureAdmin" placeholder="Signature Line" disabled /></div>
+                </div>
+            </div>
+            
+            <div class="card action-card">
+                <h3>İşlem</h3>
+                <div class="action-buttons">
+                    <button id="printBtn" class="action-btn print-btn">Print</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="colorMenu" class="color-menu hidden" aria-hidden="true">
+        </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
